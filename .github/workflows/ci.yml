@@ -1,41 +1,41 @@
 name: Meu primeiro fluxo de trabalho
 on: [push, pull_request, workflow_dispatch]
 jobs:
-    construcao:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout do repositório
-              uses: actions/checkout@v4
+  construcao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
 
-            - name: Configurar Bun
-              uses: oven-sh/setup-bun@v1
-              with:
-                  bun-version: latest
+      - name: Configurar Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
 
-            - name: Instalar dependências
-              run: bun install
+      - name: Instalar dependências
+        run: bun instal
 
-            - name: Executar testes
-              run: bun test
+      - name: Executar testes
+        run: bun test
 
-            - name: Notificar resultados em email
-              if: failure()
-              uses: dawidd6/action-send-mail@v6
-              with:
-                  server_address: smtp.gmail.com
-                  server_port: 465
-                  username: ${{ secrets.SMTP_USERNAME }}
-                  password: ${{ secrets.SMTP_PASSWORD }}
-                  to: ci@meuprojeto.com
-                  from: CI Bot <MeuProjeto CI Bot>
-                  subject: "CI Pipeline Falhou"
-                  body: |
-                      "O pipeline de CI de ${{github.repository}} falhou.""
-                      "Por favor, verifique os logs."
+      - name: Notificar resultados em email
+        if: failure()
+        uses: dawidd6/action-send-mail@v6
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          to: ci@meuprojeto.com
+          from: CI Bot <MeuProjeto CI Bot>
+          subject: "CI Pipeline Falhou"
+          body: |
+            "O pipeline de CI de ${{github.repository}} falhou.""
+            "Por favor, verifique os logs."
 
-    trabalho2:
-        runs-on: ubuntu-latest
-        needs: construcao
-        steps:
-            - name: Executar tarefas adicionais
-              run: echo "Executando tarefas adicionais..."
+  trabalho2:
+    runs-on: ubuntu-latest
+    needs: construcao
+    steps:
+      - name: Executar tarefas adicionais
+        run: echo "Executando tarefas adicionais..."
