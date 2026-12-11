@@ -27,6 +27,7 @@ Feature: Sistema de Reservas de Hotel
     Then a reserva de "Maria" deve ser cancelada
 
   Scenario: Tentar cancelar uma reserva inexistente
+    Given que o hotel tem disponibilidade
     When eu tento cancelar a reserva de "José"
     Then devo receber a mensagem "Reserva não encontrada"
 

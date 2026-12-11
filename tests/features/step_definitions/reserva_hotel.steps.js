@@ -18,7 +18,7 @@ When(
 	"eu faço uma reserva para {string} por {int} noites",
 	function (hospede, noites) {
 		this.resultado = this.hotel.fazerReserva(hospede, noites);
-	}
+	},
 );
 
 Then("a reserva deve ser confirmada para {string}", function (hospede) {
@@ -54,5 +54,5 @@ When(
 	"eu faço uma reserva para {string} com {int} quartos",
 	function (hospede, quantidade) {
 		this.resultado = this.hotel.fazerReserva(hospede, 1, quantidade);
-	}
+	},
 );
